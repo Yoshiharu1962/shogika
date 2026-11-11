@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>将棋禍 Ver.0.001</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <h1>将棋禍 <span>Ver.0.001</span></h1>
+
+    <div class="game-area">
+      <section aria-label="将棋禍の盤面">
+        <div id="board" class="board" aria-label="9×9 将棋盤"></div>
+      </section>
+
+      <aside class="controls" aria-label="ゲーム操作">
+        <button id="resignButton" type="button">投了</button>
+        <p id="message" aria-live="polite">表示確認版です</p>
+      </aside>
+    </div>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
