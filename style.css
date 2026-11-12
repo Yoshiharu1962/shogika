@@ -1,33 +1,231 @@
 :root {
-  color-scheme: light;
   --board-size: min(78vw, 630px);
   --board-color: #e3b66f;
   --line-color: #3e2c1d;
+  --blocked-color: #3e2c1d;
   --panel-color: #f4eadb;
   --legal-color: #ffe46b;
   --selected-color: #ffbd59;
+  --goal-color: #356fa8;
+  --done-color: #b9b9b9;
+  --promote-color: #c73535;
 }
-* { box-sizing: border-box; }
-body { margin:0; min-height:100vh; font-family:"Yu Mincho","Hiragino Mincho ProN",serif; background:#f7f3eb; color:#21180f; }
-.game-shell { width:min(100% - 24px, 900px); margin:24px auto; }
-h1 { margin:0 0 14px; font-size:clamp(24px,4vw,34px); }
-h1 span { font-family:system-ui,sans-serif; font-size:.48em; }
-.game-area { display:flex; align-items:flex-start; gap:18px; }
-.board { width:var(--board-size); aspect-ratio:1; display:grid; grid-template-columns:repeat(9,1fr); grid-template-rows:repeat(9,1fr); border-top:2px solid var(--line-color); border-left:2px solid var(--line-color); background:var(--board-color); }
-.cell { min-width:0; min-height:0; display:flex; align-items:center; justify-content:center; border-right:2px solid var(--line-color); border-bottom:2px solid var(--line-color); user-select:none; cursor:pointer; }
-.cell.legal { background:var(--legal-color); }
-.cell.selected { background:var(--selected-color); }
-.cell.locked-last .piece { opacity:.45; }
-.piece { font-size:clamp(20px,4.8vw,44px); font-weight:700; line-height:1; pointer-events:none; }
-.controls { width:180px; padding:12px; border:1px solid #b7a58d; border-radius:8px; background:var(--panel-color); font-family:system-ui,sans-serif; }
-.guide { margin-bottom:16px; }
-.guide-title { margin:5px 0; font-size:12px; color:#625443; }
-.selected-piece { min-height:42px; font-family:"Yu Mincho","Hiragino Mincho ProN",serif; font-size:32px; font-weight:700; }
-.move-guide { min-height:88px; padding:8px; border:1px solid #c7b69e; border-radius:6px; background:#fffaf2; white-space:pre-line; line-height:1.5; font-size:16px; }
-#resignButton { width:100%; padding:12px 10px; border:1px solid #3a2a1d; border-radius:6px; background:#fffaf2; color:#22170e; font:inherit; font-size:18px; font-weight:700; cursor:pointer; }
-#message { margin:12px 0 0; font-size:13px; line-height:1.5; }
-@media (max-width:700px) {
-  :root { --board-size:min(94vw,630px); }
-  .game-area { flex-direction:column; }
-  .controls { width:100%; }
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  color: #21180f;
+  background: #f7f3eb;
+}
+
+.game-shell {
+  width: min(100% - 24px, 920px);
+  margin: 24px auto;
+}
+
+h1 {
+  margin: 0 0 14px;
+  font-size: clamp(24px, 4vw, 34px);
+}
+
+h1 span {
+  font:
+    600 0.48em system-ui,
+    sans-serif;
+}
+
+.game-area {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.board {
+  width: var(--board-size);
+  aspect-ratio: 1;
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  grid-template-rows: repeat(9, 1fr);
+  border-top: 2px solid var(--line-color);
+  border-left: 2px solid var(--line-color);
+  background: var(--board-color);
+}
+
+.cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 2px solid var(--line-color);
+  border-bottom: 2px solid var(--line-color);
+  cursor: pointer;
+  user-select: none;
+}
+
+.cell.blocked {
+  background: var(--blocked-color);
+  cursor: default;
+}
+
+.cell.promotable {
+  box-shadow: inset 0 0 0 3px var(--promote-color);
+}
+
+.cell.legal {
+  background: var(--legal-color);
+}
+
+.cell.selected {
+  background: var(--selected-color);
+}
+
+.cell.goal-done {
+  background: var(--done-color);
+}
+
+.piece,
+.goal-mark {
+  font-size: clamp(20px, 4.8vw, 44px);
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.piece.promoted {
+  color: #c62828;
+}
+
+.last-moved .piece {
+  opacity: 0.5;
+}
+
+.goal-mark {
+  position: absolute;
+  color: var(--goal-color);
+  opacity: 0.38;
+}
+
+.goal-mark .promote-badge {
+  position: absolute;
+  right: -0.48em;
+  top: -0.55em;
+  font:
+    700 0.34em system-ui,
+    sans-serif;
+  color: var(--goal-color);
+  opacity: 1;
+}
+
+.controls {
+  width: 190px;
+  padding: 12px;
+  border: 1px solid #b7a58d;
+  border-radius: 8px;
+  background: var(--panel-color);
+  font-family: system-ui, sans-serif;
+}
+
+.stat {
+  padding: 8px 0 14px;
+  font-size: 20px;
+}
+
+.guide-title {
+  margin: 5px 0;
+  font-size: 12px;
+  color: #625443;
+}
+
+.selected-piece {
+  min-height: 42px;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.move-guide {
+  min-height: 88px;
+  padding: 8px;
+  border: 1px solid #c7b69e;
+  border-radius: 6px;
+  background: #fffaf2;
+  white-space: pre-line;
+  line-height: 1.5;
+  font-size: 16px;
+}
+
+.controls button,
+.modal button {
+  padding: 10px 14px;
+  border: 1px solid #3a2a1d;
+  border-radius: 6px;
+  background: #fffaf2;
+  font:
+    700 16px system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+
+#resignButton,
+#resetButton {
+  width: 100%;
+  margin-top: 15px;
+}
+
+#message {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  background: #0007;
+}
+
+.hidden {
+  display: none;
+}
+
+.modal-card {
+  min-width: 260px;
+  padding: 22px;
+  text-align: center;
+  border-radius: 10px;
+  background: #fffaf2;
+  box-shadow: 0 8px 30px #0005;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.modal-card h2 {
+  margin: 0 0 8px;
+  font-size: 34px;
+}
+
+@media (max-width: 700px) {
+  :root {
+    --board-size: min(94vw, 630px);
+  }
+
+  .game-area {
+    flex-direction: column;
+  }
+
+  .controls {
+    width: 100%;
+  }
 }

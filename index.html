@@ -1,30 +1,61 @@
 <!doctype html>
 <html lang="ja">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>将棋禍 Ver.0.002</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <main class="game-shell">
-    <h1>将棋禍 <span>Ver.0.002</span></h1>
-    <div class="game-area">
-      <section aria-label="将棋禍の盤面">
-        <div id="board" class="board" aria-label="9×9 将棋盤"></div>
-      </section>
-      <aside class="controls" aria-label="ゲーム操作">
-        <div class="guide">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>将棋禍 Ver.0.003</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <h1>将棋禍 <span>Ver.0.003</span></h1>
+
+      <div class="game-area">
+        <section aria-label="将棋禍の盤面">
+          <div id="board" class="board" aria-label="9×9 将棋盤"></div>
+        </section>
+
+        <aside class="controls" aria-label="ゲーム操作">
+          <div class="stat">手数：<strong id="moveCount">0</strong></div>
+
           <div class="guide-title">選択中</div>
           <div id="selectedPiece" class="selected-piece">なし</div>
+
           <div class="guide-title">移動ガイド</div>
-          <div id="moveGuide" class="move-guide" aria-live="polite">駒を選択してください</div>
+          <div id="moveGuide" class="move-guide" aria-live="polite">
+            駒を選択してください
+          </div>
+
+          <button id="resignButton" type="button">投了</button>
+          <button id="resetButton" class="hidden" type="button">初手からやり直す</button>
+          <p id="message" aria-live="polite">駒を選択してください</p>
+        </aside>
+      </div>
+    </main>
+
+    <div
+      id="promotionDialog"
+      class="modal hidden"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="modal-card">
+        <p>成りますか？</p>
+        <div class="modal-buttons">
+          <button id="promoteYes" type="button">成る</button>
+          <button id="promoteNo" type="button">成らない</button>
         </div>
-        <button id="resignButton" type="button">投了</button>
-        <p id="message" aria-live="polite">駒を選択してください</p>
-      </aside>
+      </div>
     </div>
-  </main>
-  <script src="game.js"></script>
-</body>
+
+    <div id="clearDialog" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <h2>上がり！</h2>
+        <p id="clearMoves"></p>
+        <button id="restartButton" type="button">初手からやり直す</button>
+      </div>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
 </html>
