@@ -1,5 +1,5 @@
 :root {
-  --board-size: min(78vw, 630px);
+  --board-size: min(76vw, 630px);
   --board-color: #e3b66f;
   --line-color: #3e2c1d;
   --blocked-color: #3e2c1d;
@@ -24,7 +24,7 @@ body {
 }
 
 .game-shell {
-  width: min(100% - 24px, 920px);
+  width: min(100% - 24px, 960px);
   margin: 24px auto;
 }
 
@@ -34,10 +34,61 @@ h1 {
 }
 
 h1 span {
-  font:
-    600 0.48em system-ui,
-    sans-serif;
+  font: 600 0.48em system-ui, sans-serif;
 }
+
+/* ===== 問題選択 ===== */
+
+.puzzle-selector {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 10px;
+  border: 1px solid #b7a58d;
+  border-radius: 8px;
+  background: var(--panel-color);
+  font-family: system-ui, sans-serif;
+}
+
+.puzzle-selector label {
+  font-weight: 700;
+}
+
+.puzzle-selector select {
+  min-width: min(100%, 320px);
+  flex: 1;
+  padding: 9px;
+  border: 1px solid #8d775f;
+  border-radius: 6px;
+  background: #fffaf2;
+  font-size: 15px;
+}
+
+.puzzle-selector button {
+  padding: 9px 14px;
+  border: 1px solid #3a2a1d;
+  border-radius: 6px;
+  background: #fffaf2;
+  font: 700 15px system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.puzzle-selector button:disabled,
+.puzzle-selector select:disabled,
+.controls button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.puzzle-title {
+  margin: 0 0 10px;
+  font: 700 18px system-ui, sans-serif;
+  color: #493827;
+}
+
+/* ===== 盤面 ===== */
 
 .game-area {
   display: flex;
@@ -88,9 +139,11 @@ h1 span {
   background: var(--done-color);
 }
 
+/* ===== 駒・ゴール ===== */
+
 .piece,
 .goal-mark {
-  font-size: clamp(20px, 4.8vw, 44px);
+  font-size: clamp(20px, 4.7vw, 44px);
   font-weight: 700;
   line-height: 1;
   pointer-events: none;
@@ -114,15 +167,15 @@ h1 span {
   position: absolute;
   right: -0.48em;
   top: -0.55em;
-  font:
-    700 0.34em system-ui,
-    sans-serif;
   color: var(--goal-color);
   opacity: 1;
+  font: 700 0.34em system-ui, sans-serif;
 }
 
+/* ===== 操作パネル ===== */
+
 .controls {
-  width: 190px;
+  width: 200px;
   padding: 12px;
   border: 1px solid #b7a58d;
   border-radius: 8px;
@@ -165,9 +218,7 @@ h1 span {
   border: 1px solid #3a2a1d;
   border-radius: 6px;
   background: #fffaf2;
-  font:
-    700 16px system-ui,
-    sans-serif;
+  font: 700 16px system-ui, sans-serif;
   cursor: pointer;
 }
 
@@ -182,6 +233,8 @@ h1 span {
   font-size: 13px;
   line-height: 1.5;
 }
+
+/* ===== ダイアログ ===== */
 
 .modal {
   position: fixed;
@@ -216,6 +269,8 @@ h1 span {
   font-size: 34px;
 }
 
+/* ===== スマートフォン対応 ===== */
+
 @media (max-width: 700px) {
   :root {
     --board-size: min(94vw, 630px);
@@ -227,5 +282,10 @@ h1 span {
 
   .controls {
     width: 100%;
+  }
+
+  .puzzle-selector {
+    align-items: stretch;
+    flex-direction: column;
   }
 }

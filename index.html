@@ -3,12 +3,22 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>将棋禍 Ver.0.003</title>
+    <title>将棋禍 Ver.0.01</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <main class="game-shell">
-      <h1>将棋禍 <span>Ver.0.003</span></h1>
+      <h1>将棋禍 <span>Ver.0.01</span></h1>
+
+      <div class="puzzle-selector">
+        <label for="puzzleSelect">問題選択</label>
+        <select id="puzzleSelect" disabled>
+          <option>問題一覧を読み込み中...</option>
+        </select>
+        <button id="loadPuzzleButton" type="button" disabled>この問題を開く</button>
+      </div>
+
+      <h2 id="puzzleTitle" class="puzzle-title">問題を読み込み中...</h2>
 
       <div class="game-area">
         <section aria-label="将棋禍の盤面">
@@ -23,12 +33,15 @@
 
           <div class="guide-title">移動ガイド</div>
           <div id="moveGuide" class="move-guide" aria-live="polite">
-            駒を選択してください
+            問題を読み込んでいます
           </div>
 
-          <button id="resignButton" type="button">投了</button>
-          <button id="resetButton" class="hidden" type="button">初手からやり直す</button>
-          <p id="message" aria-live="polite">駒を選択してください</p>
+          <button id="resignButton" type="button" disabled>投了</button>
+          <button id="resetButton" class="hidden" type="button">
+            初手からやり直す
+          </button>
+
+          <p id="message" aria-live="polite">問題を読み込んでいます。</p>
         </aside>
       </div>
     </main>

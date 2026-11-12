@@ -1,0 +1,242 @@
+{
+  "id": "shogika-20261112-001",
+  "title": "チュートリアル1・伝統配列",
+  "rules": {
+    "kingRule": false
+  },
+  "pieces": [
+    {
+      "type": "歩",
+      "row": 6,
+      "col": 0
+    },
+    {
+      "type": "歩",
+      "row": 6,
+      "col": 1
+    },
+    {
+      "type": "歩",
+      "row": 6,
+      "col": 2
+    },
+    {
+      "type": "歩",
+      "row": 6,
+      "col": 3
+    },
+    {
+      "type": "歩",
+      "row": 6,
+      "col": 4
+    },
+    {
+      "type": "歩",
+      "row": 6,
+      "col": 5
+    },
+    {
+      "type": "歩",
+      "row": 6,
+      "col": 6
+    },
+    {
+      "type": "歩",
+      "row": 6,
+      "col": 7
+    },
+    {
+      "type": "歩",
+      "row": 6,
+      "col": 8
+    },
+    {
+      "type": "角",
+      "row": 7,
+      "col": 1
+    },
+    {
+      "type": "飛",
+      "row": 7,
+      "col": 7
+    },
+    {
+      "type": "香",
+      "row": 8,
+      "col": 0
+    },
+    {
+      "type": "桂",
+      "row": 8,
+      "col": 1
+    },
+    {
+      "type": "銀",
+      "row": 8,
+      "col": 2
+    },
+    {
+      "type": "金",
+      "row": 8,
+      "col": 3
+    },
+    {
+      "type": "王",
+      "row": 8,
+      "col": 4
+    },
+    {
+      "type": "金",
+      "row": 8,
+      "col": 5
+    },
+    {
+      "type": "銀",
+      "row": 8,
+      "col": 6
+    },
+    {
+      "type": "桂",
+      "row": 8,
+      "col": 7
+    },
+    {
+      "type": "香",
+      "row": 8,
+      "col": 8
+    }
+  ],
+  "goals": [
+    {
+      "type": "歩",
+      "row": 2,
+      "col": 0,
+      "promoted": true
+    },
+    {
+      "type": "歩",
+      "row": 2,
+      "col": 1,
+      "promoted": false
+    },
+    {
+      "type": "歩",
+      "row": 2,
+      "col": 2,
+      "promoted": false
+    },
+    {
+      "type": "歩",
+      "row": 2,
+      "col": 3,
+      "promoted": false
+    },
+    {
+      "type": "歩",
+      "row": 2,
+      "col": 4,
+      "promoted": false
+    },
+    {
+      "type": "歩",
+      "row": 2,
+      "col": 5,
+      "promoted": false
+    },
+    {
+      "type": "歩",
+      "row": 2,
+      "col": 6,
+      "promoted": false
+    },
+    {
+      "type": "歩",
+      "row": 2,
+      "col": 7,
+      "promoted": false
+    },
+    {
+      "type": "歩",
+      "row": 2,
+      "col": 8,
+      "promoted": true
+    },
+    {
+      "type": "角",
+      "row": 1,
+      "col": 1,
+      "promoted": false
+    },
+    {
+      "type": "飛",
+      "row": 1,
+      "col": 7,
+      "promoted": false
+    },
+    {
+      "type": "香",
+      "row": 0,
+      "col": 0,
+      "promoted": false
+    },
+    {
+      "type": "桂",
+      "row": 0,
+      "col": 1,
+      "promoted": false
+    },
+    {
+      "type": "銀",
+      "row": 0,
+      "col": 2,
+      "promoted": false
+    },
+    {
+      "type": "金",
+      "row": 0,
+      "col": 3,
+      "promoted": false
+    },
+    {
+      "type": "王",
+      "row": 0,
+      "col": 4,
+      "promoted": false
+    },
+    {
+      "type": "金",
+      "row": 0,
+      "col": 5,
+      "promoted": false
+    },
+    {
+      "type": "銀",
+      "row": 0,
+      "col": 6,
+      "promoted": false
+    },
+    {
+      "type": "桂",
+      "row": 0,
+      "col": 7,
+      "promoted": false
+    },
+    {
+      "type": "香",
+      "row": 0,
+      "col": 8,
+      "promoted": false
+    }
+  ],
+  "promotable": [
+    {
+      "row": 3,
+      "col": 0
+    },
+    {
+      "row": 3,
+      "col": 8
+    }
+  ],
+  "blocked": []
+}
