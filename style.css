@@ -3,106 +3,31 @@
   --board-size: min(78vw, 630px);
   --board-color: #e3b66f;
   --line-color: #3e2c1d;
-  --piece-color: #17120d;
   --panel-color: #f4eadb;
+  --legal-color: #ffe46b;
+  --selected-color: #ffbd59;
 }
-
 * { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
-  background: #f7f3eb;
-  color: #21180f;
-}
-
-.game-shell {
-  width: min(100% - 24px, 860px);
-  margin: 24px auto;
-}
-
-h1 {
-  margin: 0 0 14px;
-  font-size: clamp(24px, 4vw, 34px);
-  font-weight: 700;
-}
-
-h1 span {
-  font-family: system-ui, sans-serif;
-  font-size: 0.48em;
-  font-weight: 600;
-}
-
-.game-area {
-  display: flex;
-  align-items: flex-start;
-  gap: 18px;
-}
-
-.board {
-  width: var(--board-size);
-  aspect-ratio: 1;
-  display: grid;
-  grid-template-columns: repeat(9, 1fr);
-  grid-template-rows: repeat(9, 1fr);
-  border-top: 2px solid var(--line-color);
-  border-left: 2px solid var(--line-color);
-  background: var(--board-color);
-}
-
-.cell {
-  min-width: 0;
-  min-height: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-right: 2px solid var(--line-color);
-  border-bottom: 2px solid var(--line-color);
-  user-select: none;
-}
-
-.piece {
-  font-size: clamp(20px, 4.8vw, 44px);
-  font-weight: 700;
-  line-height: 1;
-}
-
-.controls {
-  width: 150px;
-  padding: 12px;
-  border: 1px solid #b7a58d;
-  border-radius: 8px;
-  background: var(--panel-color);
-}
-
-#resignButton {
-  width: 100%;
-  padding: 12px 10px;
-  border: 1px solid #3a2a1d;
-  border-radius: 6px;
-  background: #fffaf2;
-  color: #22170e;
-  font: inherit;
-  font-size: 18px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-#resignButton:hover { background: #f0dfc5; }
-#resignButton:focus-visible { outline: 3px solid #326ec8; outline-offset: 3px; }
-
-#message {
-  margin: 12px 0 0;
-  font-family: system-ui, sans-serif;
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-@media (max-width: 700px) {
-  :root { --board-size: min(94vw, 630px); }
-  .game-area { flex-direction: column; }
-  .controls { width: 100%; display: flex; align-items: center; gap: 12px; }
-  #resignButton { width: 120px; flex: 0 0 auto; }
-  #message { margin: 0; }
+body { margin:0; min-height:100vh; font-family:"Yu Mincho","Hiragino Mincho ProN",serif; background:#f7f3eb; color:#21180f; }
+.game-shell { width:min(100% - 24px, 900px); margin:24px auto; }
+h1 { margin:0 0 14px; font-size:clamp(24px,4vw,34px); }
+h1 span { font-family:system-ui,sans-serif; font-size:.48em; }
+.game-area { display:flex; align-items:flex-start; gap:18px; }
+.board { width:var(--board-size); aspect-ratio:1; display:grid; grid-template-columns:repeat(9,1fr); grid-template-rows:repeat(9,1fr); border-top:2px solid var(--line-color); border-left:2px solid var(--line-color); background:var(--board-color); }
+.cell { min-width:0; min-height:0; display:flex; align-items:center; justify-content:center; border-right:2px solid var(--line-color); border-bottom:2px solid var(--line-color); user-select:none; cursor:pointer; }
+.cell.legal { background:var(--legal-color); }
+.cell.selected { background:var(--selected-color); }
+.cell.locked-last .piece { opacity:.45; }
+.piece { font-size:clamp(20px,4.8vw,44px); font-weight:700; line-height:1; pointer-events:none; }
+.controls { width:180px; padding:12px; border:1px solid #b7a58d; border-radius:8px; background:var(--panel-color); font-family:system-ui,sans-serif; }
+.guide { margin-bottom:16px; }
+.guide-title { margin:5px 0; font-size:12px; color:#625443; }
+.selected-piece { min-height:42px; font-family:"Yu Mincho","Hiragino Mincho ProN",serif; font-size:32px; font-weight:700; }
+.move-guide { min-height:88px; padding:8px; border:1px solid #c7b69e; border-radius:6px; background:#fffaf2; white-space:pre-line; line-height:1.5; font-size:16px; }
+#resignButton { width:100%; padding:12px 10px; border:1px solid #3a2a1d; border-radius:6px; background:#fffaf2; color:#22170e; font:inherit; font-size:18px; font-weight:700; cursor:pointer; }
+#message { margin:12px 0 0; font-size:13px; line-height:1.5; }
+@media (max-width:700px) {
+  :root { --board-size:min(94vw,630px); }
+  .game-area { flex-direction:column; }
+  .controls { width:100%; }
 }

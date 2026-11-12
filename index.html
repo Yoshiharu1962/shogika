@@ -3,25 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>将棋禍 Ver.0.001</title>
+  <title>将棋禍 Ver.0.002</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="game-shell">
-    <h1>将棋禍 <span>Ver.0.001</span></h1>
-
+    <h1>将棋禍 <span>Ver.0.002</span></h1>
     <div class="game-area">
       <section aria-label="将棋禍の盤面">
         <div id="board" class="board" aria-label="9×9 将棋盤"></div>
       </section>
-
       <aside class="controls" aria-label="ゲーム操作">
+        <div class="guide">
+          <div class="guide-title">選択中</div>
+          <div id="selectedPiece" class="selected-piece">なし</div>
+          <div class="guide-title">移動ガイド</div>
+          <div id="moveGuide" class="move-guide" aria-live="polite">駒を選択してください</div>
+        </div>
         <button id="resignButton" type="button">投了</button>
-        <p id="message" aria-live="polite">表示確認版です</p>
+        <p id="message" aria-live="polite">駒を選択してください</p>
       </aside>
     </div>
   </main>
-
   <script src="game.js"></script>
 </body>
 </html>
